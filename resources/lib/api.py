@@ -1085,7 +1085,9 @@ def get_seasons_data(program_name):
                       objectId
                       title
                       introAction {
-                        ...tileFragment
+                        ... on ActionItem {
+                          ...actionItemFragment
+                        }
                         __typename
                       }
                       spotlight {
