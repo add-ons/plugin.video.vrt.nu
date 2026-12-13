@@ -1085,7 +1085,6 @@ def get_seasons_data(program_name):
                       objectId
                       title
                       introAction {
-                        ...tileFragment
                         __typename
                       }
                       spotlight {
@@ -3151,7 +3150,7 @@ def get_programs(list_id=None, destination=None, end_cursor='', category=None, c
     while fetched < kodi_page_size:
         page_size = kodi_page_size - fetched
         api_data = get_entities(list_id=list_id, page_size=page_size, end_cursor=end_cursor)
-        paginated = api_data.get('data', {}).get('list', {}).get('paginatedItems', {})
+        paginated = ((api_data.get('data') or {}).get('list') or {}).get('paginatedItems') or {}
         edges = paginated.get('edges', [])
         page_info = paginated.get('pageInfo', {})
         item_list.extend(edges)
