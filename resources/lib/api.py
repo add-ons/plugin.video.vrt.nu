@@ -2964,6 +2964,10 @@ def convert_episodes(item_list, destination, end_cursor='', use_favorites=False,
                 )
             )
 
+        # One-off episode is sorted by label
+        if len(episodes) == 1:
+            sort = 'label'
+
     return episodes, sort, ascending
 
 

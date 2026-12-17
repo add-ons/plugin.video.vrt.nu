@@ -74,7 +74,7 @@ class TokenResolver:
     def _extract_tokens(self, response):
         """Extract tokens from http response"""
         tokens = []
-        cookie_data = response.info().get_all('Set-Cookie')
+        cookie_data = response.info().get_all('Set-Cookie') or []
         for cookie in cookie_data:
             # Create token dictionary
             token = self._create_token_dictionary(cookie)
